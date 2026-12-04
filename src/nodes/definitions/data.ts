@@ -2,7 +2,7 @@ import { Braces, Calculator, FileJson, Type, Variable } from 'lucide-react';
 import { getPath, setPath, stringify } from '../../engine/expressions';
 import type { JsonObject, JsonValue } from '../../types/workflow';
 import { bool, isObject, num, rows, str, truncate } from '../../lib/config';
-import type { NodeDefinition } from '../types';
+import type { NodeDefinition, NodeExecutionResult } from '../types';
 
 const OUT = [{ id: 'out' }];
 
@@ -125,9 +125,9 @@ export const jsonParser: NodeDefinition = {
     { key: 'pretty', label: 'Pretty print', type: 'boolean', showWhen: { field: 'mode', equals: ['stringify'] } },
   ],
   defaults: () => ({ mode: 'parse', source: '{{input.raw}}', path: '', pretty: false }),
-  sampleOutput: (config) => (config.mode === 'stringify' ? { json: '{}' } : { data: {} }),
+  sampleOutput: (config): JsonValue => (config.mode === 'stringify' ? { json: '{}' } : { data: {} }),
   summary: (config) => (config.mode === 'stringify' ? 'Data → JSON text' : 'JSON text → data'),
-  async execute(ctx) {
+  async execute(ctx): Promise<NodeExecutionResult> {
     const source = ctx.config.source;
     if (str(ctx.config.mode, 'parse') === 'stringify') {
       return { output: { json: JSON.stringify(source, null, bool(ctx.config.pretty) ? 2 : 0) } };
