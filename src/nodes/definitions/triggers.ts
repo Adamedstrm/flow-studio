@@ -63,7 +63,7 @@ export const webhookTrigger: NodeDefinition = {
       options: ['POST', 'GET', 'PUT', 'PATCH', 'DELETE'].map((m) => ({ value: m, label: m })),
     },
     { key: 'path', label: 'Path', type: 'text', placeholder: '/orders/created', required: true },
-    { key: 'headers', label: 'Headers', type: 'keyValue', keyLabel: 'Header', valueLabel: 'Value' },
+    { key: 'headers', label: 'Headers', type: 'keyValue', keyLabel: 'Header', valueLabel: 'Value', addLabel: 'Add header' },
     { key: 'payload', label: 'Simulated request body', type: 'json' },
   ],
   defaults: () => ({ method: 'POST', path: '/incoming', headers: [], payload: '{\n  "id": "evt_1001"\n}' }),

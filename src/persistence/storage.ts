@@ -44,9 +44,10 @@ export interface Preferences {
   logPanelHeight: number;
   runSpeed: 'fast' | 'normal' | 'slow';
   seenWelcome: boolean;
+  libraryOpen: boolean;
 }
 
-export const DEFAULT_PREFS: Preferences = { logPanelOpen: true, logPanelHeight: 280, runSpeed: 'normal', seenWelcome: false };
+export const DEFAULT_PREFS: Preferences = { logPanelOpen: true, logPanelHeight: 280, runSpeed: 'normal', seenWelcome: false, libraryOpen: true };
 
 export class WorkflowStorage {
   constructor(private readonly storage: KeyValueStorage = defaultStorage()) {}

@@ -68,6 +68,7 @@ export const switchNode: NodeDefinition = {
       label: 'Cases',
       type: 'keyValue',
       keyLabel: 'Output label',
+      addLabel: 'Add case',
       valueLabel: 'Matches',
       keyPlaceholder: 'Delivery',
       valuePlaceholder: 'delivery',

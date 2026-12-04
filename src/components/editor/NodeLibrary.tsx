@@ -1,8 +1,9 @@
 import { useReactFlow } from '@xyflow/react';
-import { ChevronDown, Search, X } from 'lucide-react';
+import { ChevronDown, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { CATEGORIES, listNodeDefinitions } from '../../nodes/registry';
 import { useEditor } from '../../store/editorStore';
+import { useRuns } from '../../store/runStore';
 import type { NodeCategory } from '../../types/workflow';
 import { DRAG_MIME } from '../canvas/FlowCanvas';
 import { NodeIcon } from '../ui/NodeIcon';
@@ -12,6 +13,8 @@ export function NodeLibrary() {
   const [collapsed, setCollapsed] = useState<Set<NodeCategory>>(new Set());
   const addNode = useEditor((s) => s.addNode);
   const rf = useReactFlow();
+  const open = useRuns((s) => s.prefs.libraryOpen);
+  const setPrefs = useRuns((s) => s.setPrefs);
 
   const groups = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -26,10 +29,39 @@ export function NodeLibrary() {
     addNode(type, { x: center.x - 118 + jitter * 24, y: center.y - 30 + jitter * 24 });
   };
 
+  if (!open) {
+    return (
+      <aside className="flex h-full w-[52px] shrink-0 flex-col items-center gap-1 overflow-y-auto border-r border-line bg-panel py-2" aria-label="Step library (collapsed)">
+        <button type="button" onClick={() => setPrefs({ libraryOpen: true })} className="mb-1 rounded-lg p-2 text-muted hover:bg-raised hover:text-fg" aria-label="Show step library" title="Show step library">
+          <PanelLeftOpen size={16} />
+        </button>
+        {listNodeDefinitions().map((def) => (
+          <div
+            key={def.type}
+            role="button"
+            tabIndex={0}
+            draggable
+            onDragStart={(e) => {
+              e.dataTransfer.setData(DRAG_MIME, def.type);
+              e.dataTransfer.effectAllowed = 'copy';
+            }}
+            onClick={() => addAtCenter(def.type)}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && addAtCenter(def.type)}
+            title={`${def.label}: ${def.description}`}
+            aria-label={`Add ${def.label}`}
+            className="cursor-grab rounded-lg p-0.5 hover:bg-raised"
+          >
+            <NodeIcon type={def.type} size={26} />
+          </div>
+        ))}
+      </aside>
+    );
+  }
+
   return (
     <aside className="flex h-full w-[264px] shrink-0 flex-col border-r border-line bg-panel" aria-label="Step library">
-      <div className="px-3 pt-3 pb-2">
-        <label className="relative block">
+      <div className="flex items-center gap-1.5 px-3 pt-3 pb-2">
+        <label className="relative block flex-1">
           <span className="sr-only">Search steps</span>
           <Search size={14} className="pointer-events-none absolute top-1/2 left-2.5 -translate-y-1/2 text-faint" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search steps" className="field-input !pl-8" data-testid="library-search" />
@@ -39,6 +71,9 @@ export function NodeLibrary() {
             </button>
           )}
         </label>
+        <button type="button" onClick={() => setPrefs({ libraryOpen: false })} className="rounded-lg p-2 text-muted hover:bg-raised hover:text-fg" aria-label="Hide step library" title="Hide step library">
+          <PanelLeftClose size={16} />
+        </button>
       </div>
       <div className="flex-1 overflow-y-auto px-2 pb-4">
         {groups.length === 0 && <p className="px-2 py-6 text-center text-[13px] text-muted">No steps match “{query}”.</p>}

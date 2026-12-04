@@ -25,7 +25,7 @@ export function KeyValueField({ field, value, onChange }: { field: KeyValueField
         </div>
       ))}
       <button type="button" onClick={() => onChange([...value, { id: uid('kv_'), key: '', value: '' }])} className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[12.5px] text-brand hover:bg-brand/10">
-        <Plus size={13} /> Add {(field.keyLabel ?? 'row').toLowerCase()}
+        <Plus size={13} /> {field.addLabel ?? 'Add row'}
       </button>
     </div>
   );

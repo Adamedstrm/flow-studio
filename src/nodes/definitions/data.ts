@@ -30,7 +30,7 @@ export const setVariable: NodeDefinition = {
   inputs: 1,
   outputs: OUT,
   fields: [
-    { key: 'variables', label: 'Variables', type: 'keyValue', keyLabel: 'Name', valueLabel: 'Value', keyPlaceholder: 'threshold', valuePlaceholder: '5000', required: true },
+    { key: 'variables', label: 'Variables', type: 'keyValue', keyLabel: 'Name', valueLabel: 'Value', addLabel: 'Add variable', keyPlaceholder: 'threshold', valuePlaceholder: '5000', required: true },
     { key: 'coerce', label: 'Convert numbers and true/false', type: 'boolean' },
     { key: 'keepInput', label: 'Pass incoming data through', type: 'boolean', help: 'When on, variables are added to the incoming data.' },
   ],
@@ -67,6 +67,7 @@ export const transformData: NodeDefinition = {
       label: 'Field mappings',
       type: 'keyValue',
       keyLabel: 'Output field',
+      addLabel: 'Add mapping',
       valueLabel: 'Value',
       keyPlaceholder: 'customer.email',
       valuePlaceholder: '{{trigger.customer.email}}',

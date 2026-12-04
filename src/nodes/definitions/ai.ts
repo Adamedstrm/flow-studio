@@ -23,6 +23,7 @@ export const intentClassification: NodeDefinition = {
       label: 'Intents',
       type: 'keyValue',
       keyLabel: 'Intent',
+      addLabel: 'Add intent',
       valueLabel: 'Example keywords',
       keyPlaceholder: 'delivery',
       valuePlaceholder: 'delivery, tracking, late',

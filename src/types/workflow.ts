@@ -169,6 +169,8 @@ export interface KeyValueField extends BaseField {
   valueLabel?: string;
   keyPlaceholder?: string;
   valuePlaceholder?: string;
+  /** Text for the add-row button, e.g. "Add case". */
+  addLabel?: string;
 }
 export interface ConditionsField extends BaseField {
   type: 'conditions';

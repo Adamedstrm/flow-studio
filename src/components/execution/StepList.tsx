@@ -36,7 +36,7 @@ export function StepList({ run }: { run: ExecutionRun }) {
                 select([step.nodeId]);
               }}
               aria-expanded={open}
-              className={`grid w-full grid-cols-[18px_16px_minmax(140px,1.1fr)_minmax(0,2fr)_110px_64px] items-center gap-2.5 px-4 py-1.5 text-left text-[12.5px] hover:bg-raised/60 ${open ? 'bg-raised/60' : ''}`}
+              className={`grid w-full grid-cols-[18px_16px_minmax(200px,1.2fr)_minmax(0,2fr)_90px_64px] items-center gap-2.5 px-4 py-1.5 text-left text-[12.5px] hover:bg-raised/60 ${open ? 'bg-raised/60' : ''}`}
             >
               <ChevronRight size={13} className={`text-faint transition-transform ${open ? 'rotate-90' : ''}`} />
               <StatusIcon status={step.status} size={13} />
