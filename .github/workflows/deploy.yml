@@ -28,23 +28,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Type-check
-        run: npm run typecheck
-
       - name: Unit tests
         run: npm test
 
-      - name: Build for the repository sub-path
-        run: npx vite build
-        env:
-          # Project pages are served from https://<user>.github.io/<repository>/
-          BASE_PATH: /${{ github.event.repository.name }}/
+      # Type-checks and builds the production bundle into dist/ with base /flow-studio/.
+      - name: Build
+        run: npm run build
 
+      - name: Verify the build references compiled assets under /flow-studio/
+        run: node scripts/verify-dist.mjs /flow-studio/
+
+      # Fails here if Settings → Pages → Source is not set to "GitHub Actions".
       - uses: actions/configure-pages@v5
 
+      # Publish only the compiled dist/ directory, never the repository root.
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ./dist
 
   deploy:
     needs: build

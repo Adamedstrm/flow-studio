@@ -15,9 +15,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
       - run: npm test
       - name: Production build (GitHub Pages sub-path)
-        run: npx vite build
-        env:
-          BASE_PATH: /${{ github.event.repository.name }}/
+        run: npm run build
+      - name: Verify the build references compiled assets under /flow-studio/
+        run: node scripts/verify-dist.mjs /flow-studio/
