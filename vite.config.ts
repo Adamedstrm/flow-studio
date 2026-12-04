@@ -3,12 +3,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages serves project sites from /<repository>/. The deploy workflow
-// sets BASE_PATH from the repository name; local dev uses '/'.
-const base = process.env.BASE_PATH ?? (process.env.NODE_ENV === 'production' ? '/flow-studio/' : '/');
+// GitHub Pages serves this project site from https://<user>.github.io/flow-studio/,
+// so every production build uses /flow-studio/ as its base. The dev server uses '/'.
+// BASE_PATH overrides both (e.g. BASE_PATH=/ for a custom domain).
+const PAGES_BASE = '/flow-studio/';
 
-export default defineConfig({
-  base,
+export default defineConfig(({ command }) => ({
+  base: process.env.BASE_PATH || (command === 'build' ? PAGES_BASE : '/'),
   plugins: [react(), tailwindcss()],
   build: {
     rolldownOptions: {
@@ -28,4 +29,4 @@ export default defineConfig({
     environment: 'node',
     include: ['src/**/*.test.ts'],
   },
-});
+}));

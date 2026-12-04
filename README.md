@@ -106,6 +106,7 @@ Then open the URL Vite prints. The first visit adds two example workflows.
 | `npm run dev` | Development server at `/` |
 | `npm run build` | Type-check and build for production (base path `/flow-studio/`) |
 | `npm run preview` | Serve the production build |
+| `npm run verify:dist` | Check that `dist/` is a deployable build for `/flow-studio/` |
 | `npm test` | Unit and integration tests (Vitest) |
 | `npm run typecheck` | TypeScript strict check |
 | `npm run test:e2e` | Builds for `/flow-studio/`, serves it and runs browser checks with Playwright |
@@ -114,14 +115,16 @@ Then open the URL Vite prints. The first visit adds two example workflows.
 
 ## Deploying to GitHub Pages
 
-`.github/workflows/deploy.yml` type-checks, tests, builds and publishes `dist/` on every push to `main`.
+`.github/workflows/deploy.yml` runs on every push to `main`: `npm ci`, the tests, `npm run build`, a check of the build output, and then it publishes **only the compiled `dist/` directory** to Pages.
 
-1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main` (or run the workflow manually).
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do not use "Deploy from a branch": that serves the repository's source `index.html`, which loads `/src/main.tsx` and shows a blank page.
+2. Push to `main` (or run the workflow manually from the Actions tab).
 
-The workflow sets `BASE_PATH=/<repository-name>/`, so asset URLs are correct for `https://<user>.github.io/<repository-name>/`. Routing uses the URL hash (`#/workflows/<id>`), so deep links and reloads work without server rewrites. To build for another path, set `BASE_PATH` yourself, e.g. `BASE_PATH=/ npx vite build` for a user site or custom domain.
+Production builds use the base path `/flow-studio/`, so asset URLs are correct for `https://<user>.github.io/flow-studio/`. Routing uses the URL hash (`#/workflows/<id>`), so deep links and reloads work without server rewrites. To build for another path, set `BASE_PATH`, e.g. `BASE_PATH=/ npm run build` for a custom domain.
 
-`.github/workflows/ci.yml` runs the type-check, tests and a sub-path build on pull requests.
+`npm run verify:dist` checks that `dist/index.html` loads compiled JavaScript and CSS under `/flow-studio/assets/` (not `/src/main.tsx`) and that every referenced file exists; both workflows run it after building.
+
+`.github/workflows/ci.yml` runs the tests, the sub-path build and the build check on pull requests.
 
 ## Architecture
 
